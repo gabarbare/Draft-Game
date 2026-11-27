@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MageDraft · Frieren</title>
+<style>
+:root{--bg:#0b0917;--card:#171329;--line:#2b2447;--tx:#f1eefc;--mut:#9a92bd;--ac:#ff4f8b;--ac2:#7c5cff;--ok:#3ddc97;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f4ff;--card:#fff;--line:#ddd6f5;--tx:#1b1535;--mut:#6b6492;--ok:#13a56b}}
+:root[data-theme="light"]{--bg:#f6f4ff;--card:#fff;--line:#ddd6f5;--tx:#1b1535;--mut:#6b6492;--ok:#13a56b}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,sans-serif;min-height:100%}
+main{max-width:640px;margin:0 auto;padding:18px}
+h1{font-size:30px;margin:8px 0;line-height:1.1}h1 span{color:var(--ac)}h2{font-size:15px;color:var(--mut);margin:18px 0 8px;text-transform:uppercase;letter-spacing:.06em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:12px;padding:10px 16px}
+button.p{background:linear-gradient(135deg,var(--ac),var(--ac2));border:0;color:#fff;font-weight:700}
+button:disabled{opacity:.4;cursor:not-allowed}button.sel{border-color:var(--ac);background:var(--ac);color:#fff}
+input{font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px;width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.g{display:grid;gap:8px}.mut{color:var(--mut);font-size:14px}
+.big{font-size:34px;font-weight:800;line-height:1.1}.bar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:13px;color:var(--mut)}.tag b{color:var(--tx)}
+.pl{display:flex;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px;margin:6px 0}
+.pl.cur{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac) inset}.pl.out{opacity:.45}
+.stp{display:flex;align-items:center;gap:10px;justify-content:center}.stp b{font-size:40px;min-width:90px;text-align:center}
+.stp button{font-size:22px;width:52px}.t{font-variant-numeric:tabular-nums;color:var(--ac);font-weight:700}
+.rk{display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin:6px 0}.ok{color:var(--ok)}
+.ct{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:5px 0;font-size:14px}
+</style></head><body><main id="app"></main>
+<script>
+const DPS=(()=>{const K='dp-stats',h=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),key=n=>String(n||'').trim().toLowerCase();
+ const get=()=>{try{const s=JSON.parse(localStorage.getItem(K));if(s&&s.p)return s}catch(e){}return{p:{},g:[]}},put=s=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
+ const web=()=>/^https?:$/.test(location.protocol);
+ return{esc:h,profile(){try{return localStorage.getItem('dp-profile')||''}catch(e){return''}},
+  setProfile(n){try{localStorage.setItem('dp-profile',String(n||'').trim().slice(0,14))}catch(e){}},
+  names(){return Object.values(get().p).map(x=>x.n)},
+  record(names,winners,gid){const s=get();s.g=s.g||[];gid=gid||Math.random().toString(36).slice(2)+Date.now().toString(36);
+   if(s.g.includes(gid))return;s.g.push(gid);s.g=s.g.slice(-300);
+   const w=winners.map(key),ok=names.filter(n=>{const k=key(n);return k&&!/^joueur \d+$/.test(k)});
+   for(const n of ok){const k=key(n);const r=s.p[k]||(s.p[k]={n:String(n).trim().slice(0,14),g:0,w:0});r.g++;if(w.includes(k))r.w++}put(s);
+   if(web()&&ok.length)fetch('/api/result',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({gid,players:ok,winners:winners.filter(n=>ok.includes(n))})}).catch(()=>{})},
+  async remote(){if(!web())return null;try{const r=await fetch('/api/leaderboard',{cache:'no-store'});const d=await r.json();return d&&d.dp&&Array.isArray(d.list)?d:null}catch(e){return null}},
+  list(){return Object.values(get().p).sort((a,b)=>b.w-a.w||b.g-a.g||a.n.localeCompare(b.n))},
+  reset(){put({p:{},g:[]})},
+  datalist(){let d=document.getElementById('dpp');if(!d){d=document.createElement('datalist');d.id='dpp';document.body.appendChild(d)}d.innerHTML=this.names().map(n=>'<option value="'+h(n)+'">').join('')}}})();
+DPS.datalist();
+const RAW=`Frieren,25,95,100,92,Suppression de mana
+Fern,25,80,92,85,Tir rapide de Zoltraak
+Stark,90,20,30,70,Courage et endurance
+Himmel,80,55,60,90,Épée du héros
+Heiter,30,65,80,75,Magie de bénédiction
+Eisen,95,20,40,80,Endurance du nain
+Sein,40,55,75,70,Magie de soin
+Flamme,30,100,100,95,Magie ancestrale
+Serie,30,100,100,92,Magie ancestrale
+Übel,40,75,90,85,Magie de coupe
+Land,40,70,80,80,Magie offensive
+Lawine,30,65,78,72,Magie spéciale
+Kanne,25,62,75,70,Magie spéciale
+Laufen,30,60,72,66,Magie spéciale
+Richter,35,55,65,60,Magie spéciale
+Ehre,30,55,62,58,Magie spéciale
+Wirbel,70,35,45,55,Combat rapproché
+Denken,55,65,75,70,Magie spéciale
+Sense,40,85,90,88,Magie spéciale
+Genau,35,90,92,88,Magie spéciale
+Aura la Guillotine,70,90,85,90,Balances de la soumission
+Lügner,60,85,90,88,Magie spéciale
+Linie,55,75,80,78,Magie spéciale
+Draht,65,72,78,75,Magie spéciale
+Solitar,70,75,80,78,Magie spéciale
+Qual,65,72,75,72,Magie spéciale
+Granat,70,75,78,75,Magie spéciale
+Macht,90,95,95,92,Magie démoniaque
+Roi démon,95,100,95,98,Magie du Roi démon`;
+const CATS=[['f','Force brute','Force'],['e','Quantité de mana','Mana'],['m','Maîtrise des sorts','Sorts'],['c','Capacité particulière','Capacité']];
+const DECK=RAW.split('\n').map(l=>{const[n,f,e,m,c,t]=l.split(',');return{n,f:+f,e:+e,m:+m,c:+c,t}});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+let S={screen:'setup',n:3,names:[],budget:30},timer=null;
+const emptyB=()=>({f:null,e:null,m:null,c:null});
+function render(){
+ const A=$('app');
+ if(S.screen=='setup'){
+  const names=[...Array(S.n)].map((_,i)=>S.names[i]||(i==0&&!S.touched?DPS.profile():''));S.touched=1;
+  A.innerHTML=`<h1>Mage<span>Draft</span></h1><p class="mut">Enchérissez sur les personnages de Frieren. Chaque personnage remporté vous donne une de ses 4 statistiques, au choix, pour créer votre propre mage. Score final : la moyenne de vos 4 statistiques. Un seul écran, on se passe le téléphone.</p>
+  <h2>Joueurs</h2><div class="row">${[2,3,4,5,6].map(k=>`<button class="${k==S.n?'sel':''}" onclick="setN(${k})">${k}</button>`).join('')}</div>
+  <div class="g" style="margin-top:10px">${names.map((x,i)=>`<input id="n${i}" placeholder="Joueur ${i+1}" value="${esc(x)}" maxlength="14" list="dpp" autocomplete="off">`).join('')}</div>
+  <h2>Réglages</h2><label class="mut">Budget <input id="bu" type="number" value="${S.budget}" style="width:90px"></label>
+  <div class="card"><b>Les 4 statistiques (sur 100)</b><div class="bar">${CATS.map(c=>`<span class="tag">${c[1]}</span>`).join('')}</div></div>
+  <button class="p" style="width:100%;padding:14px" onclick="start()">Lancer la partie</button>
+  <p class="mut">Les stats des personnages sont cachées pendant l’enchère : seul le nom est connu, c’est à vous de juger. Enchères de −10 à votre budget (sous zéro, on vous paie). À chaque carte, on joue du plus riche au moins riche. 60 s par tour. Passer = sorti de la carte. Skip = la carte est directement écartée, sans passer au joueur suivant (possible avant la première enchère).</p>`;return}
+ if(S.screen=='end'){
+  const R=S.P.map(p=>({...p,tot:Math.round(CATS.reduce((a,c)=>a+(p.build[c[0]]?p.build[c[0]].v:0),0)/4*10)/10})).sort((a,b)=>b.tot-a.tot);
+  if(!S.rec){S.rec=1;DPS.record(R.map(p=>p.name),R.filter(p=>p.tot==R[0].tot).map(p=>p.name))}
+  A.innerHTML=`<h1>Résultats</h1>`+R.map((p,i)=>`<div class="card"><div class="rk"><span>${i+1}. ${esc(p.name)} ${i==0?'🏆':''}</span><span class="ok">${p.tot} / 100</span></div>${CATS.map(c=>{const b=p.build[c[0]];return `<div class="ct"><span>${c[1]} <span class="mut">${b?esc(b.n):'—'}</span></span><b>${b?b.v:0}</b></div>`}).join('')}</div>`).join('')+`<button class="p" style="width:100%;padding:14px" onclick="S.screen='setup';render()">Rejouer</button>`;return}
+ const c=S.card,cur=S.P[S.cur];let mid;
+ if(S.pick!==null){const p=S.P[S.pick];
+  mid=`<div class="card"><b>${esc(p.name)}</b> a payé ${S.price} : choisis la statistique de ${esc(c.n)} à prendre pour ton mage.</div><div class="g">${CATS.filter(x=>p.build[x[0]]===null).map(x=>`<button class="p" onclick="pick('${x[0]}')">${x[1]} : ${c[x[0]]}</button>`).join('')}</div>`}
+ else if(S.res){mid=`<div class="card"><b>${esc(S.res)}</b></div><button class="p" style="width:100%;padding:14px" onclick="nextCard()">Carte suivante</button>`}
+ else{mid=`<div class="card"><div class="row" style="justify-content:space-between"><b>Au tour de ${esc(cur.name)}</b><span class="t" id="t">${S.t} s</span></div>
+  <div class="stp" style="margin:12px 0"><button onclick="adj(-1)">−</button><b id="my">${S.my}</b><button onclick="adj(1)">+</button></div>
+  <div class="row"><button class="p" style="flex:1" id="bb" onclick="bidIt()">Enchérir</button><button style="flex:1" onclick="pass()">Passer</button></div><button style="width:100%;margin-top:8px" onclick="skip()" ${S.bid!==null?'disabled':''}>Skip la carte (personne ne la prend)</button></div>`}
+ const busy=S.pick!==null||S.res;
+ A.innerHTML=`<div class="card"><div class="mut">Carte ${S.idx}</div><div class="big">${esc(c.n)}</div>
+  ${busy?`<div class="bar">${CATS.map(x=>`<span class="tag">${x[1]} <b>${c[x[0]]}</b></span>`).join('')}</div><div class="mut" style="margin-top:8px">Capacité : ${esc(c.t)}</div>`:`<div class="mut" style="margin-top:8px">Stats cachées : elles sont révélées à celui qui remporte la carte.</div>`}</div>
+  <div class="card"><div class="mut">Enchère actuelle</div><div class="big">${S.bid===null?'—':S.bid}${S.who!==null?` <span class="mut" style="font-size:16px">par ${esc(S.P[S.who].name)}</span>`:''}</div></div>`+mid+
+  S.P.map((p,i)=>`<div class="pl ${!busy&&i==S.cur?'cur':''} ${!busy&&!S.active.includes(i)?'out':''}"><div><b>${esc(p.name)}</b><div class="mut" style="font-size:13px">${CATS.map(x=>x[2]+' '+(p.build[x[0]]?p.build[x[0]].v:'–')).join(' · ')}</div></div><b>${p.budget}</b></div>`).join('');
+ if(!busy)clamp()}
+function setN(k){keep();S.n=k;render()}
+function keep(){S.names=[...Array(6)].map((_,i)=>$('n'+i)?$('n'+i).value:S.names[i]||'');if($('bu'))S.budget=+$('bu').value||30}
+function start(){keep();S.P=[...Array(S.n)].map((_,i)=>({name:(S.names[i]||'').trim()||'Joueur '+(i+1),budget:S.budget,team:[],build:emptyB()}));
+ S.deck=[...DECK].sort(()=>Math.random()-.5).slice(0,Math.min(DECK.length,4*S.n+6));S.idx=0;S.first=-1;S.rec=0;S.screen='play';nextCard()}
+function nextCard(){
+ const open=S.P.map((p,i)=>i).filter(i=>S.P[i].team.length<4);
+ if(!open.length||S.idx>=S.deck.length){clearInterval(timer);S.screen='end';return render()}
+ S.card=S.deck[S.idx++];S.active=open;S.res=null;S.pick=null;S.bid=null;S.who=null;
+ {const mx=Math.max(...open.map(i=>S.P[i].budget));let k=S.first;do{k=(k+1)%S.P.length}while(!(open.includes(k)&&S.P[k].budget==mx));S.first=k;const N=S.P.length;S.ord=[...open].sort((x,y)=>S.P[y].budget-S.P[x].budget||(x-k+N)%N-(y-k+N)%N)}
+ S.cur=S.first;S.t=60;S.my=0;clearInterval(timer);timer=setInterval(tick,1000);render()}
+function tick(){S.t--;if(S.t<=0)return pass();const e=$('t');if(e)e.textContent=S.t+' s'}
+function bounds(){const p=S.P[S.cur];return[S.bid===null?-10:S.bid+1,p.budget]}
+function clamp(){const[lo,hi]=bounds();S.my=Math.max(lo,Math.min(hi,S.my));$('my').textContent=S.my;$('bb').disabled=lo>hi}
+function adj(d){S.my+=d;clamp()}
+function bidIt(){const[lo,hi]=bounds();if(lo>hi)return;S.bid=S.my;S.who=S.cur;advance()}
+function pass(){S.active=S.active.filter(i=>i!=S.cur);advance()}
+function skip(){if(S.bid!==null)return;end('Carte écartée (skip) : personne ne prend '+S.card.n+'.')}
+function advance(){
+ const a=S.active;
+ if(a.length==0)return end('Personne n’enchérit : carte écartée.');
+ if(a.length==1)return end(null,a[0]);
+ const o=S.ord;let j=o.indexOf(S.cur),k;do{j=(j+1)%o.length;k=o[j]}while(!a.includes(k));
+ S.cur=k;S.t=60;const[lo]=bounds();S.my=Math.max(lo,S.bid===null?0:lo);render()}
+function end(msg,w){clearInterval(timer);
+ if(msg){S.res=msg}else{const pr=S.bid===null?0:S.bid;S.P[w].budget-=pr;S.pick=w;S.price=pr}
+ render()}
+function pick(k){const p=S.P[S.pick],c=S.card,x=CATS.find(y=>y[0]==k);
+ p.build[k]={v:c[k],n:c.n};p.team.push(k);
+ S.res=`${p.name} prend « ${x[1]} » de ${c.n} (${c[k]}).`;S.pick=null;render()}
+render();
+</script></body></html>
