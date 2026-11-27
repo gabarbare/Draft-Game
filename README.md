@@ -1,6 +1,6 @@
 # Draft Party
 
-Jeu d'enchères entre amis. L'accueil (`index.html`) mène à tous les drafts, sur un seul écran, et au mode **en ligne** (`enligne.html`) où chacun joue sur son téléphone avec un code de salon.
+Jeu d'enchères entre amis. Trois types de jeu : draft classique, création de personnage et création de team (One Piece). L'accueil (`index.html`) mène à tous les drafts, sur un seul écran, et au mode **en ligne** (`enligne.html`) où chacun joue sur son téléphone avec un code de salon.
 
 ## Tester sur ton ordinateur
 
