@@ -1,8 +1,0 @@
-{
-  "name": "draft-party",
-  "version": "1.0.0",
-  "description": "Draft Party : jeu d'enchères entre amis, en local ou en ligne",
-  "main": "server.js",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=18" }
-}
