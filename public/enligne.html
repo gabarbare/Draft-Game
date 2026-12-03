@@ -414,6 +414,162 @@ const DECK=RAW.split('\n').map(l=>{const[n,f,d,i]=l.split(',');return{n,f:+f,d:+
 
 const G={force:{l:'Mode Force',w:[['Force',100]],k:['f'],c:[1]},normal:{l:'Mode Normal',w:[['Force',33],['Développement',34],['Importance dans l’histoire',33]],k:['f','d','i'],c:[.33,.34,.33]}};
 return {DECK,G}})();
+U.vinland=(()=>{const RAW=`Thorfinn,90,100,100
+Thorkell,95,60,85
+Askeladd,88,92,98
+Canute,60,98,95
+Thors,96,70,90
+Einar,62,90,88
+Bjorn,80,55,70
+Leif Erikson,45,70,82
+Floki,72,40,72
+Gudrid,45,80,78
+Ketil,40,75,75
+Olmar,35,80,55
+Arnheid,20,75,75
+Snake,82,60,65
+Garm,84,50,60
+Hild,70,88,78
+Thorgil,55,50,55
+Gardar,85,55,60
+Pater,15,60,45
+Willibald,60,60,50
+Ylva,40,55,55
+Helga,25,45,55
+Halfdan,60,55,58
+Sigurd,55,65,55
+Fox,72,30,40
+Ragnar,65,50,58
+Sweyn Forkbeard,55,40,72
+Karli,10,50,50
+Sverkel,30,70,55
+Vagn,78,30,45`;
+const DECK=RAW.split('\n').map(l=>{const[n,f,d,i]=l.split(',');return{n,f:+f,d:+d,i:+i}});
+
+const G={force:{l:'Mode Force',w:[['Force',100]],k:['f'],c:[1]},normal:{l:'Mode Normal',w:[['Force',33],['Développement',34],['Importance dans l’histoire',33]],k:['f','d','i'],c:[.33,.34,.33]}};
+return {DECK,G}})();
+U.naruto=(()=>{const RAW=`Naruto Uzumaki,99,100,100
+Sasuke Uchiha,98,98,100
+Sakura Haruno,80,88,90
+Kakashi Hatake,92,85,95
+Itachi Uchiha,95,92,98
+Madara Uchiha,99,70,96
+Obito Uchiha,96,95,95
+Hashirama Senju,99,60,88
+Tobirama Senju,92,45,75
+Hiruzen Sarutobi,85,60,82
+Minato Namikaze,96,55,88
+Kushina Uzumaki,75,50,72
+Jiraiya,90,80,92
+Tsunade,88,82,88
+Orochimaru,92,80,92
+Pain (Nagato),96,90,95
+Konan,82,65,72
+Kisame Hoshigaki,88,40,72
+Deidara,85,55,75
+Sasori,85,55,70
+Hidan,80,30,62
+Kakuzu,85,30,62
+Zetsu,60,30,70
+Kaguya Otsutsuki,99,30,85
+Gaara,92,95,92
+Kankuro,72,55,62
+Temari,76,55,65
+Rock Lee,82,85,80
+Might Guy,95,75,85
+Neji Hyuga,82,90,85
+Hinata Hyuga,75,88,85
+Shikamaru Nara,75,90,88
+Choji Akimichi,72,70,68
+Ino Yamanaka,62,60,65
+Kiba Inuzuka,68,50,58
+Shino Aburame,68,45,55
+Tenten,60,40,50
+Sai,72,75,68
+Yamato,80,55,68
+Asuma Sarutobi,78,55,70
+Kurenai Yuhi,65,40,50
+Killer Bee,92,60,78
+Zabuza Momochi,80,70,78
+Haku,70,75,75
+Kabuto Yakushi,92,85,85
+Danzo Shimura,85,55,78
+Kimimaro,82,45,58
+Kurama (Kyubi),98,85,92
+Shisui Uchiha,92,50,72
+Utakata,70,30,35
+A (Quatrième Raikage),90,45,68
+Ōnoki (Tsuchikage),88,50,62
+Mei Terumi (Mizukage),85,40,58
+Suigetsu Hozuki,75,45,55
+Jugo,76,40,50
+Karin Uzumaki,55,50,58
+Konohamaru Sarutobi,62,70,62
+Iruka Umino,45,70,72
+Sakumo Hatake,85,40,45
+Hagoromo Otsutsuki,99,40,78`;
+const DECK=RAW.split('\n').map(l=>{const[n,f,d,i]=l.split(',');return{n,f:+f,d:+d,i:+i}});
+
+const G={force:{l:'Mode Force',w:[['Force',100]],k:['f'],c:[1]},normal:{l:'Mode Normal',w:[['Force',33],['Développement',34],['Importance dans l’histoire',33]],k:['f','d','i'],c:[.33,.34,.33]}};
+return {DECK,G}})();
+U.dbz=(()=>{const RAW=`Goku,99,95,100
+Vegeta,98,98,98
+Gohan,97,92,95
+Piccolo,88,92,92
+Trunks du futur,92,80,85
+Goten,80,45,65
+Trunks enfant,80,45,62
+Krilin,72,80,82
+Yamcha,60,40,55
+Tenshinhan,72,55,62
+Chaozu,45,30,38
+Yajirobe,45,35,40
+C-18,82,65,70
+C-17,84,55,65
+C-16,85,65,62
+Cell,97,55,92
+Frieza,96,60,95
+Majin Buu (Gros),93,80,85
+Kid Buu,98,35,88
+Super Buu,97,40,85
+Babidi,40,35,62
+Dabura,85,35,58
+Gotenks,94,50,72
+Vegetto,99,40,78
+Gogeta,99,35,70
+Raditz,62,30,62
+Nappa,68,25,62
+Bardock,74,70,65
+Zarbon,62,30,50
+Dodoria,55,25,45
+Ginyu,68,40,58
+Recoome,64,25,45
+Cooler,92,35,50
+King Cold,70,25,40
+Broly,98,40,72
+Janemba,96,20,48
+Hercule (Mr. Satan),10,70,72
+Videl,55,72,65
+Chi-Chi,40,55,60
+Bulma,10,70,82
+Kaio du Nord,30,45,62
+Kaioshin,55,55,62
+Vieux Kaioshin,40,45,50
+Dendé,35,65,62
+Kami-sama,55,55,60
+Docteur Gero,55,40,62
+Paragus,55,40,40
+Turles,72,25,35
+Bojack,85,20,38
+Uub,82,45,50
+Pikkon,88,30,42
+Nail,72,40,40
+Dr. Wheelo,70,20,30
+Garlic Jr.,66,30,40`;
+const DECK=RAW.split('\n').map(l=>{const[n,f,d,i]=l.split(',');return{n,f:+f,d:+d,i:+i}});
+
+const G={force:{l:'Mode Force',w:[['Force',100]],k:['f'],c:[1]},normal:{l:'Mode Normal',w:[['Force',33],['Développement',34],['Importance dans l’histoire',33]],k:['f','d','i'],c:[.33,.34,.33]}};
+return {DECK,G}})();
 U.chainsaw=(()=>{const RAW=`Denji,55,88,100
 Chainsaw Man,95,72,90
 Pochita,60,80,85
@@ -3069,12 +3225,12 @@ const DECK=RAW.split('\n').map(row=>{const[n,p,t]=row.split(',');return{n,w:+p,w
 const CATS=[['w','Waifu 1','Waifu 1'],['w2','Waifu 2','Waifu 2'],['w3','Waifu 3','Waifu 3'],['w4','Waifu 4','Waifu 4'],['w5','Waifu 5','Waifu 5']];
 return {DECK,CATS}})();
 const META={anime:['🎌','AnimeDraft','74 animés',0,'perso'],toon:['📺','ToonDraft','71 dessins animés 2000-2020',0,'equilibre'],
-jujutsu:['🌀','JujutsuDraft','Jujutsu Kaisen (jusqu’à la saison 3)',1],hero:['💥','HeroDraft','My Hero Academia',1],slayer:['🗡️','SlayerDraft','Demon Slayer',1],
+jujutsu:['🌀','JujutsuDraft','Jujutsu Kaisen (jusqu’à la saison 3)',1],hero:['💥','HeroDraft','My Hero Academia',1],slayer:['🗡️','SlayerDraft','Demon Slayer',1],vinland:['⚔️','VinlandDraft','Vinland Saga',1],naruto:['🍥','NarutoDraft','Naruto',1],dbz:['🐉','DBZDraft','Dragon Ball Z',1],
 chainsaw:['🪚','ChainsawDraft','Chainsaw Man (jusqu’à l’arc de Reze)',1],edge:['🦾','EdgeDraft','Cyberpunk: Edgerunners 1 et 2',1],bugle:['🎺','BugleDraft','The Bugle Call: Song of War',1],
 panda:['🐼','PandaDraft','Kung Fu Panda',1],frieren:['🧝','FrierenDraft','Frieren',1],poke:['🔴','PokéDraft','Pokémon, générations 1 à 4',1],
 sorcier:['🌀','SorcierDraft','Jujutsu Kaisen · crée ton sorcier',2,null,'ton sorcier','Capacité'],mage:['🧙','MageDraft','Frieren · crée ton mage',2,null,'ton mage','Capacité'],
 devil:['🪵','DevilDraft','Chainsaw Man · crée ton chasseur de diables',2,null,'ton chasseur de diables','Pouvoir'],waifu:['💖','WaifuCréa','Personnages féminins adultes de plein d’animés · crée ta waifu',2,null,'ta waifu','Anime'],beycrea:['🌪️','BeyCréa','Beyblade Burst · crée ta toupie',2,null,'ta toupie','Type'],opcrea:['🏴‍☠️','PirateCréa','One Piece · crée ton pirate',2,null,'ton pirate','Atouts'],herocrea:['💥','HéroCréa','My Hero Academia · crée ton héros',2,null,'ton héros','Alter'],cars:['🏎️','CarsDraft','Cars (Pixar), les trois films',1],ykteam:['👻','YokaiTeam','Yo-kai Watch · équipe de 4 Yo-kai',3,null,'ton équipe','Rang'],jjkteam:['🌀','JujutsuTeam','Jujutsu Kaisen · crée ton équipe d’exorcistes',3,null,'ton équipe','Rôle'],waifuteam:['💞','WaifuTeam','Personnages féminins adultes de plein d’animés · équipe de 5 waifus',3,null,'ton équipe','Anime'],bey:['🌀','BeyDraft','Beyblade Burst, saisons 1 à 7',1],blueteam:['⚽','EgoTeam','Blue Lock · forme ton trio (3 postes)',3,null,'ton trio','Arme'],pokteam:['🎯','PokéTeam','Pokémon (gén. 1 à 4) · équipe stratégique de 6',3,null,'ton équipe','Fiche'],hkteam:['🏐','HaikyuTeam','Haikyuu!! · monte ton équipe de volley (7 postes)',3,null,'ton équipe','Profil'],chainteam:['🪚','DevilTeam','Chainsaw Man · crée ton équipe de chasseurs',3,null,'ton équipe','Pouvoir'],heroteam:['💥','HeroTeam','My Hero Academia · crée ton équipe (5 postes)',3,null,'ton équipe','Alter'],onepiece:['🏴‍☠️','ÉquipageDraft','One Piece · 124 personnages · crée ton équipage',3,null,'ton équipage','Atout'],pokecrea:['⚡','PokéCréa','Pokémon (gén. 1 à 4) · crée ton Pokémon',2,null,'ton Pokémon','Détails']};
-const GROUPS=[['Draft classique · séries entières',['anime','toon']],['Draft classique · personnages',['jujutsu','hero','slayer','chainsaw','edge','bugle','panda','frieren','poke','bey','cars']],['Création de personnage (stats cachées)',['sorcier','mage','devil','pokecrea','herocrea','opcrea','waifu','beycrea']],['Création de team (stats cachées)',['onepiece','heroteam','chainteam','hkteam','pokteam','blueteam','ykteam','jjkteam','waifuteam']]];
+const GROUPS=[['Draft classique · séries entières',['anime','toon']],['Draft classique · personnages',['jujutsu','hero','slayer','chainsaw','edge','bugle','panda','frieren','vinland','naruto','dbz','poke','bey','cars']],['Création de personnage (stats cachées)',['sorcier','mage','devil','pokecrea','herocrea','opcrea','waifu','beycrea']],['Création de team (stats cachées)',['onepiece','heroteam','chainteam','hkteam','pokteam','blueteam','ykteam','jjkteam','waifuteam']]];
 const isCrea=u=>!!U[u].CATS;
 const defGrid=u=>isCrea(u)?null:(META[u][4]||'normal');
 const defSlots=(u,n)=>Math.max(1,Math.min(n<=4?5:n==5?4:3,Math.floor(U[u].DECK.length/Math.max(n,1))));
